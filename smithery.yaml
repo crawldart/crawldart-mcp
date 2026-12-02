@@ -1,0 +1,19 @@
+# Smithery configuration file: https://smithery.ai/docs/build/project-config
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify token
+        description: Your Apify API token. It is passed only as APIFY_TOKEN for this process and is not stored by crawldart.
+  commandFunction:
+    # A JS function that produces the CLI command to start the MCP server on stdio.
+    |-
+    (config) => ({ command: 'node', args: ['dist/src/index.js'], env: { APIFY_TOKEN: config.apifyToken } })
+  exampleConfig:
+    apifyToken: apify_api_your_token

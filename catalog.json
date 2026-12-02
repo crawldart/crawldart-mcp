@@ -1,0 +1,1460 @@
+{
+  "name": "crawldart",
+  "version": "0.1.0",
+  "site": "https://crawldart.dev",
+  "startEventUsd": 0.00005,
+  "defaultMaxResults": 20,
+  "mcpMaxResults": 200,
+  "tools": [
+    {
+      "name": "crawldart_tradeindia",
+      "slug": "tradeindia",
+      "actorId": "crawldart/tradeindia-scraper",
+      "title": "TradeIndia Scraper - Suppliers, GST (India / No Login)",
+      "description": "Scrape TradeIndia supplier listings by keyword, category URL, or city. Returns company, products, city, state, gst_status, member_years, listing_url. Required input: query. Typical cost $3.60 per 1,000 results on the Free plan (about $2.16 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "company",
+        "products",
+        "city",
+        "state",
+        "gst_status",
+        "member_years",
+        "listing_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 3.6,
+        "gold": 2.16
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Keyword or TradeIndia URL",
+            "description": "What to look up. A product keyword such as \"led bulbs\" (opens the matching TradeIndia category page), or a full URL: a /manufacturers/<category>.html page, a city category page such as /delhi/led-bulbs-city-228067.html, or a supplier profile."
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode",
+            "description": "suppliers (default) returns one row per supplier. buy_leads tries TradeIndia's public buy leads page. TradeIndia currently shows buy leads only after a seller login, so this mode returns one free login_required row and the run succeeds.",
+            "enum": [
+              "suppliers",
+              "buy_leads"
+            ],
+            "default": "suppliers"
+          },
+          "city": {
+            "type": "string",
+            "title": "City (optional)",
+            "description": "Keep suppliers from this city, for example \"Delhi\" or \"Mumbai\". When TradeIndia has a city page for the category it is used directly; otherwise rows are filtered by city or state name. Default is empty (no city filter).",
+            "default": ""
+          },
+          "category": {
+            "type": "string",
+            "title": "Category filter (optional)",
+            "description": "Keep suppliers whose TradeIndia category name contains this text, for example \"Electronics\". Default is empty, which keeps all categories.",
+            "default": ""
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_exportersindia",
+      "slug": "exportersindia",
+      "actorId": "crawldart/exportersindia-scraper",
+      "title": "ExportersIndia Scraper - Suppliers (India / No Login)",
+      "description": "Scrape ExportersIndia supplier listings by keyword, category URL, or city. Returns company, products, city, state, gst_no, year_established, business_type, listing_url. Required input: query. Typical cost $3.59 per 1,000 results on the Free plan (about $2.15 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "company",
+        "products",
+        "city",
+        "state",
+        "gst_no",
+        "year_established",
+        "business_type",
+        "listing_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 3.59,
+        "gold": 2.15
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Keyword or ExportersIndia URL",
+            "description": "What to look up. A product keyword such as \"led bulb\" (opens the matching ExportersIndia category page), or a full URL: an /indian-suppliers/<category>.htm page, a city category page such as /delhi/led-bulb.htm, or a company profile URL such as /omkaramenterprises/."
+          },
+          "city": {
+            "type": "string",
+            "title": "City (optional)",
+            "description": "Keep suppliers from this city, for example \"Delhi\" or \"Mumbai\". When ExportersIndia has a city page for the category it is used directly; otherwise rows are filtered by city or state name."
+          },
+          "category": {
+            "type": "string",
+            "title": "Category filter (optional)",
+            "description": "Keep suppliers whose category breadcrumb or matched product names contain this text, for example \"Lighting\". Leave empty to keep all."
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_goodfirms",
+      "slug": "goodfirms",
+      "actorId": "crawldart/goodfirms-scraper",
+      "title": "GoodFirms Scraper - B2B Agencies (Global / No Login)",
+      "description": "Scrape GoodFirms agency listings by service keyword or listing URL. Returns company_name, category, hourly_rate, hourly_rate_min, hourly_rate_max, hourly_rate_currency, employees, founded, and other public fields. Required input: query. Typical cost $4.00 per 1,000 results on the Free plan (about $2.40 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "company_name",
+        "category",
+        "hourly_rate",
+        "hourly_rate_min",
+        "hourly_rate_max",
+        "hourly_rate_currency",
+        "employees",
+        "founded",
+        "location",
+        "rating",
+        "review_count"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 4,
+        "gold": 2.4
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Service keyword or GoodFirms listing URL",
+            "description": "A service such as \"software development\" or \"lead generation\", optionally with a country (\"in India\"), or a GoodFirms directory URL. The actor opens the closest public service page."
+          },
+          "country": {
+            "type": "string",
+            "title": "Country or city filter (optional)",
+            "description": "Keep only companies whose GoodFirms location contains this text, for example \"India\", \"United States\" (US and USA also work) or \"London\". Leave empty to keep all."
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_takealot",
+      "slug": "takealot",
+      "actorId": "crawldart/takealot-scraper",
+      "title": "Takealot Scraper - Prices (South Africa / No Login)",
+      "description": "Scrape Takealot product search by keyword or search URL. Returns name, brand, price, price_max, list_price, discount_pct, currency, rating, and other public fields. Required input: query. Typical cost $0.90 per 1,000 results on the Free plan (about $0.54 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "name",
+        "brand",
+        "price",
+        "price_max",
+        "list_price",
+        "discount_pct",
+        "currency",
+        "rating",
+        "review_count",
+        "in_stock",
+        "stock_status"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 0.9,
+        "gold": 0.54
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Product keyword or Takealot search URL",
+            "description": "What to search for on Takealot. A product keyword such as \"kettle\" or \"air fryer\", or a takealot.com search URL with a qsearch keyword such as https://www.takealot.com/all?qsearch=kettle. Product and category page URLs are not supported."
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_bring_a_trailer",
+      "slug": "bring-a-trailer",
+      "actorId": "crawldart/bring-a-trailer-scraper",
+      "title": "Bring a Trailer Scraper - Auctions (US / No Login)",
+      "description": "Scrape Bring a Trailer live auctions or sold results by make, model, or listing URL. Returns title, year, status, current_bid, sold_price, price_currency, end_date, no_reserve, and other public fields. Required input: query. Typical cost $2.50 per 1,000 results on the Free plan (about $1.50 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "title",
+        "year",
+        "status",
+        "current_bid",
+        "sold_price",
+        "price_currency",
+        "end_date",
+        "no_reserve",
+        "country",
+        "country_code",
+        "comment_count",
+        "excerpt",
+        "thumbnail_url",
+        "listing_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 2.5,
+        "gold": 1.5
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Make, model or Bring a Trailer URL",
+            "description": "What to look up. A make or make plus model such as \"porsche 911\" or \"ford bronco\", the word \"all\" for every auction, or a URL: /auctions/ (live), /auctions/results/ (sold) or a make or model page such as /porsche/911/. Single listing URLs and /search/ are not read."
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode",
+            "description": "live: auctions open now with the current bid. sold: completed auctions, newest first, with the sold price or the high bid when the reserve was not met. A /auctions/ or /auctions/results/ URL sets the mode itself.",
+            "enum": [
+              "live",
+              "sold"
+            ],
+            "default": "live"
+          },
+          "yearFrom": {
+            "type": "integer",
+            "title": "Model year from (optional)",
+            "description": "Keep vehicles from this model year or newer, for example 1989. Leave empty for no lower limit.",
+            "minimum": 1885,
+            "maximum": 2100
+          },
+          "yearTo": {
+            "type": "integer",
+            "title": "Model year to (optional)",
+            "description": "Keep vehicles from this model year or older, for example 1998. Leave empty for no upper limit.",
+            "minimum": 1885,
+            "maximum": 2100
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_quintoandar_rentals",
+      "slug": "quintoandar-rentals",
+      "actorId": "crawldart/quintoandar-rentals-scraper",
+      "title": "QuintoAndar Scraper - Rentals (Brazil / No Login)",
+      "description": "Scrape QuintoAndar homes for rent or sale in Brazil by city, neighborhood, or URL. Returns listing_type, property_type, rent, sale_price, condo_fee, iptu, condo_iptu, total_cost, and other public fields. Required input: query. Typical cost $1.80 per 1,000 results on the Free plan (about $1.08 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "listing_type",
+        "property_type",
+        "rent",
+        "sale_price",
+        "condo_fee",
+        "iptu",
+        "condo_iptu",
+        "total_cost",
+        "currency",
+        "area_m2",
+        "bedrooms",
+        "bathrooms",
+        "parking_spots",
+        "street",
+        "neighborhood",
+        "city",
+        "listed_at",
+        "listing_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 1.8,
+        "gold": 1.08
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "City, neighborhood slug or QuintoAndar URL",
+            "description": "A city QuintoAndar serves, such as sao paulo or rio de janeiro, a region slug such as pinheiros-sao-paulo-sp-brasil, or a listing URL. Rent URLs use /alugar/imovel/ and sale URLs use /comprar/imovel/."
+          },
+          "listingType": {
+            "type": "string",
+            "title": "Rent or buy",
+            "description": "rent: homes for rent (/alugar). sale: homes for sale (/comprar). A list URL sets this itself.",
+            "enum": [
+              "rent",
+              "sale"
+            ],
+            "default": "rent"
+          },
+          "homeType": {
+            "type": "string",
+            "title": "Home type",
+            "description": "Limit to apartments, houses or studios (kitnet), using QuintoAndar's own type pages. Ignored when the query is a URL.",
+            "enum": [
+              "any",
+              "apartamento",
+              "casa",
+              "kitnet"
+            ],
+            "default": "any"
+          },
+          "minPrice": {
+            "type": "integer",
+            "title": "Min price in BRL (optional)",
+            "description": "Keep homes with rent (rent mode) or sale price (sale mode) at or above this value. Applied to the homes read, so more pages may be read to fill maxResults.",
+            "minimum": 0
+          },
+          "maxPrice": {
+            "type": "integer",
+            "title": "Max price in BRL (optional)",
+            "description": "Keep homes with rent (rent mode) or sale price (sale mode) at or below this value. Leave empty for no upper limit.",
+            "minimum": 0
+          },
+          "includeDetails": {
+            "type": "boolean",
+            "title": "Include condo fee, IPTU and listed date",
+            "description": "Read each home's page to fill condo_fee, iptu and listed_at (one extra request per row, no extra charge). Turn off for faster runs; those fields are then null and condo_iptu still holds the combined value.",
+            "default": true
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_rakuten_japan",
+      "slug": "rakuten-japan",
+      "actorId": "crawldart/rakuten-japan-scraper",
+      "title": "Rakuten Scraper - Ichiba Prices (Japan / No Login)",
+      "description": "Scrape Rakuten Ichiba products by keyword, shop ID, or search URL. Returns item_code, title, price, price_max, currency, free_shipping, points, point_rate, and other public fields. Required input: query. Typical cost $1.35 per 1,000 results on the Free plan (about $0.81 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "item_code",
+        "title",
+        "price",
+        "price_max",
+        "currency",
+        "free_shipping",
+        "points",
+        "point_rate",
+        "review_average",
+        "review_count",
+        "shop_name",
+        "shop_id",
+        "shop_url",
+        "item_url",
+        "image_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 1.35,
+        "gold": 0.81
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Keyword, shop ID or Rakuten search URL",
+            "description": "What to look up. A product keyword in Japanese or English such as \"コーヒー\" or \"matcha\", a numeric Rakuten shop ID such as \"sid:306273\", or a Rakuten search URL (https://search.rakuten.co.jp/search/mall/...). Sponsored CPC cards are skipped."
+          },
+          "shopId": {
+            "type": "string",
+            "title": "Shop ID filter (optional)",
+            "description": "Numeric Rakuten shop ID (sid), such as \"306273\", to search within a single merchant on Rakuten Ichiba."
+          },
+          "freeShippingOnly": {
+            "type": "boolean",
+            "title": "Free shipping only (optional)",
+            "description": "Set true to keep only items that show the 送料無料 (free shipping) label.",
+            "default": false
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_steam_store",
+      "slug": "steam-store",
+      "actorId": "crawldart/steam-store-scraper",
+      "title": "Steam Store Scraper - Game Prices (Global / No Login)",
+      "description": "Scrape Steam Store games by keyword, search URL, or app URL. Returns title, price, old_price, currency, discount_pct, is_free, release_date, review_summary, and other public fields. Required input: query. Typical cost $0.81 per 1,000 results on the Free plan (about $0.49 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "title",
+        "price",
+        "old_price",
+        "currency",
+        "discount_pct",
+        "is_free",
+        "release_date",
+        "review_summary",
+        "positive_pct",
+        "review_count",
+        "platforms",
+        "image_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 0.81,
+        "gold": 0.49
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Game keyword or Steam Store URL",
+            "description": "What to look up. A game keyword such as \"roguelike\" or \"city builder\" (runs a Steam Store search in US dollars), a Steam search URL (https://store.steampowered.com/search/?term=...), or a Steam app page URL (https://store.steampowered.com/app/<appid>/...)."
+          },
+          "maxPrice": {
+            "type": "integer",
+            "title": "Max price in USD (optional)",
+            "description": "Keep only games priced at or below this USD amount, for example 15. Leave empty to keep all prices.",
+            "minimum": 0,
+            "maximum": 500
+          },
+          "onlyDiscounted": {
+            "type": "boolean",
+            "title": "Only discounted games (optional)",
+            "description": "Set true to keep only games that currently have a discount (discount_pct > 0).",
+            "default": false
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_luma_events",
+      "slug": "luma-events",
+      "actorId": "crawldart/luma-events-scraper",
+      "title": "Luma Events Scraper - City Events (Global / No Login)",
+      "description": "Scrape public Luma events by city, topic, keyword, or event URL. Returns event_id, title, start_at, end_at, city, venue, location_type, host_name, and other public fields. Required input: query. Typical cost $2.70 per 1,000 results on the Free plan (about $1.62 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "event_id",
+        "title",
+        "start_at",
+        "end_at",
+        "city",
+        "venue",
+        "location_type",
+        "host_name",
+        "ticket_price",
+        "ticket_currency",
+        "attendee_count",
+        "event_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 2.7,
+        "gold": 1.62
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "City, Topic, Keyword or Luma URL",
+            "description": "What events to find. Pass a Luma city or topic (for example \"sf\", \"San Francisco\", \"ai\", \"tech\", \"crypto\", \"london\", \"nyc\", \"bengaluru\"), a search keyword (for example \"ai hackathon\"), or a full URL such as https://lu.ma/sf, https://lu.ma/ai or an event URL https://lu.ma/ssportsbasement."
+          },
+          "city": {
+            "type": "string",
+            "title": "City filter (optional)",
+            "description": "Keep only events whose city or region matches this name (for example \"San Francisco\", \"New York\", \"London\" or \"Bengaluru\"). Leave empty to keep all."
+          },
+          "startDate": {
+            "type": "string",
+            "title": "Start date from (optional)",
+            "description": "Keep events starting on or after this ISO 8601 date or timestamp (for example \"2026-11-28\" or \"2026-11-28T00:00:00Z\"). Leave empty for no lower bound."
+          },
+          "endDate": {
+            "type": "string",
+            "title": "Start date until (optional)",
+            "description": "Keep events starting on or before this ISO 8601 date or timestamp (for example \"2026-12-31\"). Leave empty for no upper bound."
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_tokopedia",
+      "slug": "tokopedia",
+      "actorId": "crawldart/tokopedia-scraper",
+      "title": "Tokopedia Scraper - Products (Indonesia / No Login)",
+      "description": "Scrape Tokopedia products by keyword or search URL. Returns product_id, name, price, currency, shop_name, shop_city, rating, sold_count, and other public fields. Required input: query. Typical cost $1.35 per 1,000 results on the Free plan (about $0.81 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "product_id",
+        "name",
+        "price",
+        "currency",
+        "shop_name",
+        "shop_city",
+        "rating",
+        "sold_count",
+        "product_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 1.35,
+        "gold": 0.81
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Product keyword or Tokopedia URL",
+            "description": "A product keyword such as \"sepatu lari pria\", a tokopedia.com/find URL, or a shop URL such as https://www.tokopedia.com/osfrans. A /search URL is read through the matching public find page."
+          },
+          "sort": {
+            "type": "string",
+            "title": "Sort (keyword searches)",
+            "description": "Order of keyword search results. Shop URLs keep the shop's own order.",
+            "enum": [
+              "relevance",
+              "newest",
+              "price_low",
+              "price_high"
+            ],
+            "default": "relevance"
+          },
+          "minPrice": {
+            "type": "integer",
+            "title": "Min price in IDR (optional)",
+            "description": "Keep products priced at or above this amount in Indonesian rupiah, for example 100000. Leave empty for no lower limit.",
+            "minimum": 0
+          },
+          "maxPrice": {
+            "type": "integer",
+            "title": "Max price in IDR (optional)",
+            "description": "Keep products priced at or below this amount in Indonesian rupiah, for example 500000. Leave empty for no upper limit.",
+            "minimum": 0
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_jumia",
+      "slug": "jumia",
+      "actorId": "crawldart/jumia-scraper",
+      "title": "Jumia Scraper - Product Prices (Africa / No Login)",
+      "description": "Scrape Jumia products by keyword or search URL. Returns title, price, old_price, currency, discount_pct, rating, review_count, seller, and other public fields. Required input: query. Typical cost $3.60 per 1,000 results on the Free plan (about $2.16 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "title",
+        "price",
+        "old_price",
+        "currency",
+        "discount_pct",
+        "rating",
+        "review_count",
+        "seller",
+        "brand",
+        "country",
+        "image_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 3.6,
+        "gold": 2.16
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Product keyword or Jumia URL",
+            "description": "What to look up. A product keyword such as \"mobile phones\" (opens that Jumia category), a Jumia category or brand URL (https://www.jumia.com.ng/samsung/), or a product page URL ending in .html."
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "description": "Jumia country when query is a keyword. Ignored when query is a Jumia URL, because the URL host picks the country. ng is jumia.com.ng (NGN), ke is jumia.co.ke (KES), eg is jumia.com.eg (EGP).",
+            "enum": [
+              "ng",
+              "ke",
+              "eg"
+            ],
+            "default": "ng"
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_foodpanda",
+      "slug": "foodpanda",
+      "actorId": "crawldart/foodpanda-scraper",
+      "title": "Foodpanda Scraper - Restaurants (Asia / No Login)",
+      "description": "Scrape Foodpanda restaurants by city or search URL. Returns name, cuisine, rating, review_count, delivery_fee, currency, delivery_time_min, city, and other public fields. Required input: query. Typical cost $3.60 per 1,000 results on the Free plan (about $2.16 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "name",
+        "cuisine",
+        "rating",
+        "review_count",
+        "delivery_fee",
+        "currency",
+        "delivery_time_min",
+        "city",
+        "country",
+        "promo",
+        "image_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 3.6,
+        "gold": 2.16
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "City or foodpanda city URL",
+            "description": "City to read, such as \"karachi\" or \"lahore\", or a foodpanda city URL (https://www.foodpanda.pk/city/karachi). A city URL sets the country from its host."
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "description": "foodpanda country when query is a city name. Ignored when query is a city URL. pk Pakistan, bd Bangladesh, ph Philippines, tw Taiwan, sg Singapore, my Malaysia, th Thailand, hk Hong Kong.",
+            "enum": [
+              "pk",
+              "bd",
+              "ph",
+              "tw",
+              "sg",
+              "my",
+              "th",
+              "hk"
+            ],
+            "default": "pk"
+          },
+          "cuisine": {
+            "type": "string",
+            "title": "Cuisine filter (optional)",
+            "description": "Keep restaurants whose cuisine contains this text, for example Pizza or Tea. Leave empty to keep every restaurant on the city page.",
+            "default": ""
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_github",
+      "slug": "github",
+      "actorId": "crawldart/github-scraper",
+      "title": "GitHub Scraper - Repos, Stars (Global / No Login)",
+      "description": "Scrape public GitHub repositories by keyword, owner/repo, or URL. Returns full_name, description, stars, forks, language, topics, updated_at, license, and other public fields. Required input: query. Typical cost $1.04 per 1,000 results on the Free plan (about $0.62 on Gold), plus a $0.00005 start. No login required. An optional token only raises a rate limit and is not saved in the results.",
+      "returns": [
+        "full_name",
+        "description",
+        "stars",
+        "forks",
+        "language",
+        "topics",
+        "updated_at",
+        "license",
+        "url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 1.04,
+        "gold": 0.62
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Keyword, owner/repo, or GitHub URL",
+            "description": "What to look up. A search keyword such as fastapi, owner/repo such as fastapi/fastapi, or a github.com URL for search, a user, an organization, or one repository."
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "description": "Keep repositories whose primary language is this value, for example Python. Default empty means every language.",
+            "default": ""
+          },
+          "minStars": {
+            "type": "integer",
+            "title": "Minimum stars",
+            "description": "Keep repositories with at least this many stars. Default 0 keeps every repository.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 50000000
+          },
+          "sort": {
+            "type": "string",
+            "title": "Sort",
+            "description": "Search sort. best uses GitHub's default ranking. stars and updated order by that field, descending. Ignored for a single repo URL.",
+            "enum": [
+              "best",
+              "stars",
+              "updated"
+            ],
+            "default": "best"
+          },
+          "token": {
+            "type": "string",
+            "title": "GitHub token (optional)",
+            "description": "Optional personal access token. Empty by default, so the public unauthenticated API is used (60 requests an hour, 10 searches a minute). A token raises that limit. It is sent only as a header and is never written to the dataset.",
+            "default": ""
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_youtube",
+      "slug": "youtube",
+      "actorId": "crawldart/youtube-scraper",
+      "title": "YouTube Scraper - Videos, Views (Global / No Login)",
+      "description": "Scrape YouTube search results, channel videos, and public video details by keyword or URL. Returns video_id, title, channel, channel_url, views, likes, published_at, duration, and other public fields. Required input: query. Typical cost $0.45 per 1,000 results on the Free plan (about $0.27 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "video_id",
+        "title",
+        "channel",
+        "channel_url",
+        "views",
+        "likes",
+        "published_at",
+        "duration",
+        "duration_seconds",
+        "url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 0.45,
+        "gold": 0.27
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Keyword, channel, or watch URL",
+            "description": "What to look up. A keyword such as nodejs tutorial, a channel URL such as https://www.youtube.com/@CodeWithHarry/videos, or a watch URL."
+          },
+          "minViews": {
+            "type": "integer",
+            "title": "Minimum views",
+            "description": "Keep videos with at least this many views. Default 0 keeps every video. Search and channel rows use the public view label.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_hackernews",
+      "slug": "hackernews",
+      "actorId": "crawldart/hackernews-scraper",
+      "title": "Hacker News Scraper - Stories (Global / No Login)",
+      "description": "Scrape Hacker News stories and comments by keyword, feed, date, or item URL. Returns kind, title, url, points, author, comments_count, created_at, text, and other public fields. Required input: query. Typical cost $0.18 per 1,000 results on the Free plan (about $0.11 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "kind",
+        "title",
+        "url",
+        "points",
+        "author",
+        "comments_count",
+        "created_at",
+        "text",
+        "text_truncated"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 0.18,
+        "gold": 0.11
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Keyword, item id, or Hacker News URL",
+            "description": "What to look up. A keyword such as openai (Algolia search), a numeric item id, top / newest / best, or a URL such as https://news.ycombinator.com/item?id=1 or the front page."
+          },
+          "mode": {
+            "type": "string",
+            "title": "Stories or comments",
+            "description": "stories returns posts (the default). comments returns comment rows for a keyword search, or the first-level comments of an item or feed.",
+            "enum": [
+              "stories",
+              "comments"
+            ],
+            "default": "stories"
+          },
+          "minPoints": {
+            "type": "integer",
+            "title": "Minimum points",
+            "description": "Keep rows with at least this many points. Default 0 keeps every row, including comments that have no score.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "since": {
+            "type": "string",
+            "title": "Since date",
+            "description": "Keep items created on or after this UTC date (YYYY-MM-DD). Default empty means no start date.",
+            "default": ""
+          },
+          "until": {
+            "type": "string",
+            "title": "Until date",
+            "description": "Keep items created on or before this UTC date (YYYY-MM-DD). Default empty means no end date.",
+            "default": ""
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_google_play_reviews",
+      "slug": "google-play-reviews",
+      "actorId": "crawldart/google-play-reviews-scraper",
+      "title": "Google Play Scraper - Reviews (Global / No Login)",
+      "description": "Scrape public Google Play app details and reviews by package id or app URL. Returns app_id, title, developer, rating, installs, review_id, review_rating, text, and other public fields. Required input: query. Typical cost $0.09 per 1,000 results on the Free plan (about $0.05 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "app_id",
+        "title",
+        "developer",
+        "rating",
+        "installs",
+        "review_id",
+        "review_rating",
+        "text",
+        "date",
+        "reply"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 0.09,
+        "gold": 0.05
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Package id or app URL",
+            "description": "What to look up. A package id such as com.whatsapp, or a public app URL (https://play.google.com/store/apps/details?id=com.whatsapp). Search keywords are not supported because robots.txt disallows Play search."
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "description": "Play store country code, sent as gl. Example: us, in, gb, de.",
+            "default": "us",
+            "pattern": "^[A-Za-z]{2}([_-][A-Za-z]{2})?$"
+          },
+          "lang": {
+            "type": "string",
+            "title": "Language",
+            "description": "Page language, sent as hl. Example: en, fr, de.",
+            "default": "en",
+            "pattern": "^[A-Za-z]{2}([_-][A-Za-z]{2})?$"
+          },
+          "minRating": {
+            "type": "integer",
+            "title": "Minimum review stars",
+            "description": "Keep reviews with at least this many stars. 0 keeps every embedded review.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 5
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 40.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 40
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_wikipedia",
+      "slug": "wikipedia",
+      "actorId": "crawldart/wikipedia-scraper",
+      "title": "Wikipedia Scraper - Articles (Global / No Login)",
+      "description": "Look up Wikipedia articles by title, search phrase, or URL. Returns title, language, summary, summary_truncated, sections, infobox, categories, links, and other public fields. Required input: query. Typical cost $1.04 per 1,000 results on the Free plan (about $0.62 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "title",
+        "language",
+        "summary",
+        "summary_truncated",
+        "sections",
+        "infobox",
+        "categories",
+        "links",
+        "last_edited"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 1.04,
+        "gold": 0.62
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Article title, search phrase or Wikipedia URL",
+            "description": "What to look up. A search phrase such as \"quantum computing\" (returns matching articles), an article title, or a Wikipedia article URL (https://en.wikipedia.org/wiki/Quantum_computing). Other language editions work the same way."
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "description": "Wikipedia language code used when the query is not a URL. Examples: en, fr, de, es, hi. A URL's subdomain wins over this field.",
+            "default": "en",
+            "pattern": "^[A-Za-z]{2,6}(-[A-Za-z0-9]{2,12}){0,2}$"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category contains (optional)",
+            "description": "Keep only articles whose categories contain this text, for example \"Capital cities\". Leave empty to keep every match.",
+            "default": ""
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 40.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 40
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_amazon_products",
+      "slug": "amazon-product",
+      "actorId": "crawldart/amazon-product-scraper",
+      "title": "Amazon Product Scraper - Prices (Global / No Login)",
+      "description": "Scrape public Amazon products by keyword, ASIN, or URL. Returns asin, title, price, currency, list_price, rating, reviews_count, availability, and other public fields. Required input: query. Typical cost $6.30 per 1,000 results on the Free plan (about $6.30 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "asin",
+        "title",
+        "price",
+        "currency",
+        "list_price",
+        "rating",
+        "reviews_count",
+        "availability",
+        "seller",
+        "bsr",
+        "images"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 6.3,
+        "gold": 6.3
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Keyword, ASIN or Amazon URL",
+            "description": "What to look up. A search such as wireless mouse, a 10-character ASIN, or an Amazon product URL (/dp/ASIN) or search URL (?k=)."
+          },
+          "marketplace": {
+            "type": "string",
+            "title": "Marketplace",
+            "description": "Amazon site used when the query is not a URL. A URL's host wins. US is amazon.com, IN is amazon.in, UK is amazon.co.uk, DE is amazon.de.",
+            "enum": [
+              "US",
+              "IN",
+              "UK",
+              "DE"
+            ],
+            "default": "US"
+          },
+          "minRating": {
+            "type": "number",
+            "title": "Minimum rating",
+            "description": "Keep products rated at least this high. 0 keeps every product. Products with no rating are dropped when this is above 0.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 5
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 100.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_google_maps_places",
+      "slug": "google-maps-places",
+      "actorId": "crawldart/google-maps-places-scraper",
+      "title": "Google Maps Scraper - Places (Global / No Login)",
+      "description": "Scrape public Google Maps places by search or place URL. Returns name, category, address, phone, website, rating, reviews_count, lat, and other public fields. Required input: query. Typical cost $3.60 per 1,000 results on the Free plan (about $2.16 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "name",
+        "category",
+        "address",
+        "phone",
+        "website",
+        "rating",
+        "reviews_count",
+        "lat",
+        "lng",
+        "opening_hours",
+        "place_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 3.6,
+        "gold": 2.16
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Place search or Maps URL",
+            "description": "What to look up. A search such as \"coffee in Seattle\", or a Google Maps search or place URL."
+          },
+          "location": {
+            "type": "string",
+            "title": "Location",
+            "description": "Optional place to append, for example Seattle. Ignored when the query already contains it. Leave empty to use the query as written.",
+            "default": ""
+          },
+          "includePhone": {
+            "type": "boolean",
+            "title": "Include phone",
+            "description": "Store the public listing phone. Off by default. Email addresses are never collected.",
+            "default": false
+          },
+          "minRating": {
+            "type": "number",
+            "title": "Minimum rating",
+            "description": "Keep places rated at least this high. 0 keeps every place.",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 5
+          },
+          "hl": {
+            "type": "string",
+            "title": "Language",
+            "description": "Google interface language, sent as hl. Example: en, fr, de.",
+            "default": "en",
+            "pattern": "^[A-Za-z]{2}([_-][A-Za-z]{2})?$"
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 20.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 20
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_whop",
+      "slug": "whop",
+      "actorId": "crawldart/whop-scraper",
+      "title": "Whop Scraper - Products, Members (Global / No Login)",
+      "description": "Scrape public Whop company and product pages by keyword or URL. Returns name, category, price, currency, member_count, rating, review_count, description. Required input: query. Typical cost $1.35 per 1,000 results on the Free plan (about $0.81 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "name",
+        "category",
+        "price",
+        "currency",
+        "member_count",
+        "rating",
+        "review_count",
+        "description"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 1.35,
+        "gold": 0.81
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Whop keyword or URL",
+            "description": "A public Whop route such as \"limitless\", or a full URL such as https://whop.com/limitless/. A keyword is read as a page slug. whop.com/api/ is not called."
+          },
+          "category": {
+            "type": "string",
+            "title": "Category contains (optional)",
+            "description": "Keep product rows whose public app category contains this text, for example \"Files\" or \"Forums\". Empty keeps the company and every product on the page.",
+            "default": ""
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  ]
+}
