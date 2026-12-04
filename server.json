@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "crawldart-mcp",
+      "identifier": "@crawldart/mcp",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"
@@ -22,6 +22,7 @@
         {
           "name": "APIFY_TOKEN",
           "description": "Your Apify API token. Runs bill your Apify account. crawldart does not store it.",
+          "format": "string",
           "isRequired": true,
           "isSecret": true
         }

@@ -1455,6 +1455,284 @@
           }
         }
       }
+    },
+    {
+      "name": "crawldart_aliexpress",
+      "slug": "aliexpress",
+      "actorId": "crawldart/aliexpress-scraper",
+      "title": "AliExpress Scraper - Product Prices (No Login)",
+      "description": "Scrape AliExpress product prices by keyword or search URL. Returns title, price, old_price, currency, discount_pct, rating, orders, image_url. Required input: query. Typical cost $2.00 per 1,000 results on the Free plan (about $1.20 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "title",
+        "price",
+        "old_price",
+        "currency",
+        "discount_pct",
+        "rating",
+        "orders",
+        "image_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 2,
+        "gold": 1.2
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Product keyword or AliExpress URL",
+            "description": "Product keyword or AliExpress search URL. Working example: \"wireless earbuds\" (20 priced rows on 2026-12-02). Working search URL: https://www.aliexpress.com/w/wholesale-wireless-earbuds.html. A product URL (/item/<id>.html) is accepted. The tested product URL redirected and did not connect, so that run recorded network_error."
+          },
+          "maxPrice": {
+            "type": "number",
+            "title": "Max price (optional)",
+            "description": "Optional. Keep products whose price is at or below this number, in the currency the page returned. Working example: 300. On 2026-12-02 the earbuds page was priced in INR, and 300 kept 19 rows, none over 300. Leave empty to keep every price.",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency code",
+            "description": "ISO currency code stored with the run. Example: USD. This does not convert prices. On 2026-12-02 every priced earbuds row came back as INR. The row currency field is what the page returned.",
+            "default": "USD"
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_booking_com",
+      "slug": "booking-com",
+      "actorId": "crawldart/booking-com-scraper",
+      "title": "Booking.com Scraper - Hotel Prices (No Login)",
+      "description": "Scrape Booking.com hotel prices from public city pages (no dated search) by destination or city URL. Returns name, address, star_rating, review_score, review_label, review_count, price, currency, and other public fields. Required input: query. Typical cost $2.50 per 1,000 results on the Free plan (about $1.50 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "name",
+        "address",
+        "star_rating",
+        "review_score",
+        "review_label",
+        "review_count",
+        "price",
+        "currency",
+        "price_basis",
+        "image_url"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 2.5,
+        "gold": 1.5
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Destination or Booking.com URL",
+            "description": "City plus country, or a Booking.com city page URL. Working example: \"Paris, FR\" (20 hotels in 0.9 s on 2026-12-02). Working URL: https://www.booking.com/city/fr/paris.html. Prices are the city-page from-price. Check-in and check-out are not applied. A bare city name such as Paris often returns a challenge instead of hotels."
+          },
+          "country": {
+            "type": "string",
+            "title": "Country code (optional)",
+            "description": "Optional two-letter country code when query is a city name with no comma. Example: query \"Paris\" with country \"fr\". Leave empty for the working input \"Paris, FR\" or for a city URL.",
+            "default": ""
+          },
+          "checkIn": {
+            "type": "string",
+            "title": "Check-in date",
+            "description": "Check-in as YYYY-MM-DD. Example: 2026-12-16. Stored only. Dated search is behind a bot challenge, so this date is not sent and does not change the from-price on the city page.",
+            "default": "2026-12-16"
+          },
+          "checkOut": {
+            "type": "string",
+            "title": "Check-out date",
+            "description": "Check-out as YYYY-MM-DD. Example: 2026-12-18. Stored only. Dated search is behind a bot challenge, so this date is not sent and does not change the from-price on the city page.",
+            "default": "2026-12-18"
+          },
+          "maxPrice": {
+            "type": "number",
+            "title": "Max from-price (optional)",
+            "description": "Keep hotels whose from-price is at or below this number, in the currency Booking returned. Leave empty to keep all prices.",
+            "minimum": 0
+          },
+          "minReviewScore": {
+            "type": "number",
+            "title": "Minimum review score (optional)",
+            "description": "Optional. Keep hotels with a guest review score at or above this value. Scores run from 0 to 10. Working example: 9 (the 2026-12-02 Paris page kept 8 hotels at 9.2 or higher). Leave empty to keep every score.",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 100.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 100
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_india_company_check",
+      "slug": "india-company-check",
+      "actorId": "crawldart/india-company-check",
+      "title": "India Company Check - CIN Lookup (No Login)",
+      "description": "Look up an Indian company CIN by name or CIN on the public ZaubaCorp page. No GSTIN. Directors were filled on 35% of rows in the default 20-row test. Returns company_name, cin, company_status, incorporation_date, authorized_capital, paid_up_capital, capital_currency, registered_address, and other public fields. Required input: query. Typical cost $4.50 per 1,000 results on the Free plan (about $2.70 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "company_name",
+        "cin",
+        "company_status",
+        "incorporation_date",
+        "authorized_capital",
+        "paid_up_capital",
+        "capital_currency",
+        "registered_address",
+        "registered_state",
+        "roc",
+        "directors",
+        "gstin",
+        "gst_status"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 4.5,
+        "gold": 2.7
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Company name, CIN, or ZaubaCorp URL",
+            "description": "Company name, 21-character CIN, or a zaubacorp.com company URL. Working name: \"Reliance Industries\". For a short run set maxResults to 3 (3 companies in 12.1 s on 2026-12-02). Working CIN: L17110MH1973PLC019786. Working URL: https://www.zaubacorp.com/RELIANCE-INDUSTRIES-LIMITED-L17110MH1973PLC019786 (1 company in 0.3 s). A GSTIN is rejected. MCA and GST portal URLs are rejected."
+          },
+          "registry": {
+            "type": "string",
+            "title": "Registry",
+            "description": "Working value: auto. auto and mca read the public ZaubaCorp company page. gst does not open the GST portal, because that search asks for a captcha. The company row is still returned, with gstin null, and OUTPUT notes why.",
+            "enum": [
+              "auto",
+              "mca",
+              "gst"
+            ],
+            "default": "auto"
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 50.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 50
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "crawldart_indiamart",
+      "slug": "indiamart",
+      "actorId": "crawldart/indiamart-scraper",
+      "title": "IndiaMART Scraper - Suppliers, GST (No Login)",
+      "description": "Scrape IndiaMART suppliers by product keyword, category URL, or city. Returns company, product, price, currency, price_unit, city, gst_verified, member_since, and other public fields. Required input: query. Typical cost $1.50 per 1,000 results on the Free plan (about $0.90 on Gold), plus a $0.00005 start. No login.",
+      "returns": [
+        "company",
+        "product",
+        "price",
+        "currency",
+        "price_unit",
+        "city",
+        "gst_verified",
+        "member_since",
+        "member_years",
+        "rating",
+        "rating_count"
+      ],
+      "required": [
+        "query"
+      ],
+      "costPer1000Usd": {
+        "free": 1.5,
+        "gold": 0.9
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Product keyword or IndiaMART category URL",
+            "description": "Product keyword or dir.indiamart.com category URL. Working keyword: \"led bulb\" (20 suppliers in 0.2 s on 2026-12-03). Working category URL: https://dir.indiamart.com/impcat/led-bulb.html. City page example: https://dir.indiamart.com/mumbai/led-bulb.html. /search.mp URLs are skipped because robots.txt disallows them."
+          },
+          "city": {
+            "type": "string",
+            "title": "City (optional)",
+            "description": "Optional Indian city. Working example: Mumbai with query \"led bulb\" (5 rows, all Mumbai, on 2026-12-03). Leave empty for all India. The actor reads that city's public category page and does not walk other cities.",
+            "default": ""
+          },
+          "maxResults": {
+            "type": "integer",
+            "title": "Max results",
+            "description": "Most rows to return. Default 20. The MCP server caps this at 200.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxTotalChargeUsd": {
+            "type": "number",
+            "title": "Max charge (USD)",
+            "description": "Optional cap for this run in US dollars. Apify stops the actor at the cap and keeps rows already found. Example: 0.10",
+            "minimum": 0
+          }
+        }
+      }
     }
   ]
 }

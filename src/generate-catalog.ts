@@ -24,6 +24,10 @@ export const PUBLISH_SLUGS = [
   "amazon-product",
   "google-maps-places",
   "whop",
+  "aliexpress",
+  "booking-com",
+  "india-company-check",
+  "indiamart",
 ] as const;
 
 export const START_EVENT_USD = 0.00005;
@@ -55,6 +59,12 @@ interface ActorInputSchema {
 export function toolNameForSlug(slug: string): string {
   if (slug === "amazon-product") return "crawldart_amazon_products";
   return `crawldart_${slug.replace(/-/g, "_")}`;
+}
+
+/** Folder under actors/. India Company Check does not use the -scraper suffix. */
+export function actorFolderName(slug: string): string {
+  if (slug === "india-company-check") return "india-company-check";
+  return `${slug}-scraper`;
 }
 
 /** Free and Gold USD per 1,000 result rows. The canonical README line wins over the cost table. */
@@ -150,7 +160,7 @@ function readJson<T>(path: string): T {
 export function generateCatalog(actorsRoot: string): Catalog {
   const tools: CatalogTool[] = [];
   for (const slug of PUBLISH_SLUGS) {
-    const folder = join(actorsRoot, `${slug}-scraper`);
+    const folder = join(actorsRoot, actorFolderName(slug));
     const actorPath = join(folder, ".actor", "actor.json");
     const inputPath = join(folder, ".actor", "input_schema.json");
     const datasetPath = join(folder, ".actor", "dataset_schema.json");
@@ -213,9 +223,9 @@ export function generateCatalog(actorsRoot: string): Catalog {
     });
   }
 
-  const present = new Set(readdirSync(actorsRoot).filter((name) => name.endsWith("-scraper")));
+  const present = new Set(readdirSync(actorsRoot));
   for (const slug of PUBLISH_SLUGS) {
-    if (!present.has(`${slug}-scraper`)) throw new Error(`Publish list folder missing: ${slug}`);
+    if (!present.has(actorFolderName(slug))) throw new Error(`Publish list folder missing: ${slug}`);
   }
 
   return {

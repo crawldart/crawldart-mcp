@@ -1,10 +1,21 @@
 {
-  "name": "crawldart-mcp",
+  "name": "@crawldart/mcp",
   "version": "0.1.0",
   "description": "MCP server that runs public crawldart scrapers on the caller's own Apify account.",
   "type": "module",
   "mcpName": "io.github.crawldart/crawldart-mcp",
   "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "crawldart",
+    "apify",
+    "scraper",
+    "aliexpress",
+    "booking",
+    "indiamart",
+    "india-company"
+  ],
   "engines": {
     "node": ">=20"
   },
@@ -16,13 +27,14 @@
   "files": [
     "dist",
     "catalog.json",
+    "LICENSE",
     "README.md",
     "server.json",
     "smithery.yaml"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && node dist/scripts/generate-catalog.js",
-    "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node dist/scripts/generate-catalog.js && node --test \"dist/test/**/*.test.js\"",
     "smoke": "node dist/scripts/smoke.js",
     "start": "node dist/src/index.js",
     "start:http": "node dist/src/index.js --http"
@@ -40,5 +52,8 @@
     "type": "git",
     "url": "git+https://github.com/crawldart/crawldart-mcp.git"
   },
-  "author": "crawldart <support@crawldart.dev>"
+  "author": "crawldart <support@crawldart.dev>",
+  "publishConfig": {
+    "access": "public"
+  }
 }

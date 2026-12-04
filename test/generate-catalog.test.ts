@@ -8,6 +8,8 @@ test("tool names use crawldart_ and underscores", () => {
   assert.equal(toolNameForSlug("amazon-product"), "crawldart_amazon_products");
   assert.equal(toolNameForSlug("google-maps-places"), "crawldart_google_maps_places");
   assert.equal(toolNameForSlug("tradeindia"), "crawldart_tradeindia");
+  assert.equal(toolNameForSlug("booking-com"), "crawldart_booking_com");
+  assert.equal(toolNameForSlug("india-company-check"), "crawldart_india_company_check");
 });
 
 test("price parser reads the 1,000-row cost table", () => {
@@ -23,7 +25,7 @@ test("price parser reads the 1,000-row cost table", () => {
 
 test("catalogue is the publish list only, with MCP limits and costs", () => {
   const catalog = generateCatalog(actorsDir());
-  assert.equal(catalog.tools.length, 20);
+  assert.equal(catalog.tools.length, 24);
   const names = catalog.tools.map((tool) => tool.name);
   assert.deepEqual(names, [
     "crawldart_tradeindia",
@@ -46,6 +48,10 @@ test("catalogue is the publish list only, with MCP limits and costs", () => {
     "crawldart_amazon_products",
     "crawldart_google_maps_places",
     "crawldart_whop",
+    "crawldart_aliexpress",
+    "crawldart_booking_com",
+    "crawldart_india_company_check",
+    "crawldart_indiamart",
   ]);
   assert.equal(names.includes("crawldart_reddit"), false);
   assert.equal(names.includes("crawldart_sulekha"), false);
@@ -74,6 +80,18 @@ test("catalogue is the publish list only, with MCP limits and costs", () => {
   assert.equal(wikipedia?.inputSchema.properties.maxResults.maximum, 40);
   const github = catalog.tools.find((tool) => tool.name === "crawldart_github");
   assert.equal(github?.inputSchema.properties.maxResults.maximum, 200);
+  const booking = catalog.tools.find((tool) => tool.name === "crawldart_booking_com");
+  assert.equal(booking?.inputSchema.properties.maxResults.maximum, 100);
+  assert.equal(booking?.actorId, "crawldart/booking-com-scraper");
+  const company = catalog.tools.find((tool) => tool.name === "crawldart_india_company_check");
+  assert.equal(company?.inputSchema.properties.maxResults.maximum, 50);
+  assert.equal(company?.actorId, "crawldart/india-company-check");
+  const aliexpress = catalog.tools.find((tool) => tool.name === "crawldart_aliexpress");
+  assert.equal(aliexpress?.inputSchema.properties.maxResults.maximum, 200);
+  const indiamart = catalog.tools.find((tool) => tool.name === "crawldart_indiamart");
+  assert.equal(indiamart?.inputSchema.properties.maxResults.maximum, 200);
+  assert.equal(indiamart?.costPer1000Usd.free, 1.5);
+  assert.equal(indiamart?.costPer1000Usd.gold, 0.9);
 });
 
 test("committed catalog.json matches the generator", () => {

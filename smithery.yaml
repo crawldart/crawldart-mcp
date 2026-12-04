@@ -1,4 +1,7 @@
-# Smithery configuration file: https://smithery.ai/docs/build/project-config
+# Last Smithery stdio project config: startCommand type, configSchema,
+# commandFunction, and exampleConfig.
+# On 2026-10-31 Smithery shut down its accounts, API keys, and CLI.
+# smithery.ai remains a public directory and no longer reads this file.
 
 startCommand:
   type: stdio
